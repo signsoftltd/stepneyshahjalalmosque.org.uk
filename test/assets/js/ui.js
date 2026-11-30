@@ -1,21 +1,27 @@
 /* Back-to-top button and scroll reveal */
 
-/* Page headers' small heading (.pol-hero .kicker, gold lines on both sides): when it wraps onto two lines its
-   box stays as wide as the space it was given, leaving a big gap before the lines. Narrow it to its longest line. */
+/* The small headings (.kicker, gold lines on both sides): when one wraps onto two lines its box stays as wide
+   as the space it was given, leaving a big gap before the lines. Narrow it to its longest line. Headings whose
+   text is filled in later from the admin panel (home banner, What we do...) are wrapped again when it changes. */
 (function () {
   'use strict';
-  var ks = document.querySelectorAll('.pol-hero .kicker');
+  var ks = Array.prototype.slice.call(document.querySelectorAll('.kicker'));
   if (!ks.length || !document.createRange) return;
-  var texts = Array.prototype.map.call(ks, function (k) {
+  function wrap(k) {
     var t = k.querySelector('.kicker-t');
-    if (!t) { t = document.createElement('span'); t.className = 'kicker-t'; while (k.firstChild) t.appendChild(k.firstChild); k.appendChild(t); }
+    if (t && t.parentNode === k && k.childNodes.length === 1) return t;
+    t = document.createElement('span'); t.className = 'kicker-t';
+    while (k.firstChild) t.appendChild(k.firstChild);
+    k.appendChild(t);
     return t;
-  });
+  }
   var w = 0;
   function snug(force) {
     if (!force && window.innerWidth === w) return;
     w = window.innerWidth;
-    texts.forEach(function (t) {
+    ks.forEach(function (k) {
+      if (k.hidden || !k.offsetParent) return;
+      var t = wrap(k);
       t.style.width = '';
       var range = document.createRange();
       range.selectNodeContents(t);
@@ -28,6 +34,12 @@
   snug(true);
   window.addEventListener('resize', function () { snug(false); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { snug(true); });
+  // text set later (textContent replaces the wrapper) or a heading shown later
+  var later = 0;
+  if (window.MutationObserver) {
+    var mo = new MutationObserver(function () { clearTimeout(later); later = setTimeout(function () { snug(true); }, 60); });
+    ks.forEach(function (k) { mo.observe(k, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); });
+  }
 })();
 
 (function () {

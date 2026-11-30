@@ -643,9 +643,15 @@ html[data-theme="dark"] .c-form .captcha-frame{filter:sepia(.4) hue-rotate(185de
 .legal button.ck-open:hover{color:var(--o-400)}
 
 /* ============ Policy page ============ */
-.pol-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--ind-900),var(--ind-800) 60%,var(--b-900));color:#fff;padding-block:clamp(56px,8vw,112px) clamp(48px,6vw,80px);--on-dark:#D3DDF3}
+.pol-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--ind-900),var(--ind-800) 60%,var(--b-900));color:#fff;padding-block:clamp(36px,5vw,72px) clamp(32px,4vw,56px);--on-dark:#D3DDF3}
 .pol-hero .pattern{position:absolute;inset:0;opacity:.07}
-.pol-hero .site-container{position:relative;display:grid;gap:18px}
+.pol-hero .site-container{position:relative;display:grid;gap:14px}
+/* the small heading above the title: a gold line on each side, centred on the text's height and close to it,
+   also when it wraps onto two lines (ui.js narrows the text to its longest line) */
+.pol-hero .kicker{max-width:100%;gap:8px;line-height:1.4}
+.pol-hero .kicker::before,.pol-hero .kicker::after{flex:none}
+.pol-hero .kicker::after{content:"";width:26px;height:2px;border-radius:2px;background:linear-gradient(270deg,rgba(201,163,92,0),#C9A35C 70%,var(--o-500))}
+.kicker-t{min-width:0;text-align:center;text-wrap:balance;margin-right:-.16em}
 .pol-hero h1{color:#fff;margin:0;font:400 clamp(44px,6vw,84px)/1 var(--serif);letter-spacing:-.015em}
 .pol-hero h1 em{color:var(--o-400)}
 .pol-hero p{margin:0;max-width:60ch;color:var(--on-dark);font-size:18px}
@@ -1351,7 +1357,7 @@ html:not(.in-app) .mnav ::-webkit-scrollbar-thumb,html:not(.in-app) .mnav::-webk
 html.in-app{scroll-padding-top:12px}
 html.in-app,html.in-app *{scrollbar-width:none}
 html.in-app::-webkit-scrollbar,html.in-app ::-webkit-scrollbar{display:none}
-html.in-app .pol-hero{padding-block:clamp(36px,6vw,64px) clamp(28px,5vw,48px)}
+html.in-app .pol-hero{padding-block:clamp(26px,4vw,48px) clamp(22px,4vw,36px)}
 /* About, Services, Contact and Events: the app's header has the title, so the top card is left out */
 html.in-app .app-no-hero{display:none}
 /* About keeps two of the card's facts, at the top */

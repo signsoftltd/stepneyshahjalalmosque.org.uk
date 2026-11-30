@@ -1,4 +1,35 @@
 /* Back-to-top button and scroll reveal */
+
+/* Page headers' small heading (.pol-hero .kicker, gold lines on both sides): when it wraps onto two lines its
+   box stays as wide as the space it was given, leaving a big gap before the lines. Narrow it to its longest line. */
+(function () {
+  'use strict';
+  var ks = document.querySelectorAll('.pol-hero .kicker');
+  if (!ks.length || !document.createRange) return;
+  var texts = Array.prototype.map.call(ks, function (k) {
+    var t = k.querySelector('.kicker-t');
+    if (!t) { t = document.createElement('span'); t.className = 'kicker-t'; while (k.firstChild) t.appendChild(k.firstChild); k.appendChild(t); }
+    return t;
+  });
+  var w = 0;
+  function snug(force) {
+    if (!force && window.innerWidth === w) return;
+    w = window.innerWidth;
+    texts.forEach(function (t) {
+      t.style.width = '';
+      var range = document.createRange();
+      range.selectNodeContents(t);
+      var rects = Array.prototype.slice.call(range.getClientRects()).filter(function (r) { return r.width > 0; });
+      var tops = {}, n = 0, left = Infinity, right = -Infinity;
+      rects.forEach(function (r) { var y = Math.round(r.top); if (!tops[y]) { tops[y] = 1; n++; } left = Math.min(left, r.left); right = Math.max(right, r.right); });
+      if (n > 1) t.style.width = Math.ceil(right - left) + 'px'; // one line is already snug
+    });
+  }
+  snug(true);
+  window.addEventListener('resize', function () { snug(false); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { snug(true); });
+})();
+
 (function () {
   'use strict';
   /* Close the Bootstrap offcanvas menu when a link inside it is used (data-bs-dismiss would target the link's #anchor instead). */

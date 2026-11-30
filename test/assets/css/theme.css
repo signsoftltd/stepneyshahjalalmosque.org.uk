@@ -1338,6 +1338,9 @@ html:not(.in-app) .mnav ::-webkit-scrollbar-thumb,html:not(.in-app) .mnav::-webk
 /* ---------- Header on phones ---------- */
 /* Logo + Donate + cart + menu don't fit side by side on a phone: the Donate button is in the
    mobile menu (and the cart stays), so drop it from the header bar and tighten the spacing. */
+/* a shorter bar on phones: less space above and below the logo */
+@media (max-width:767px){:root{--hh:82px}}
+@media (max-width:480px){:root{--hh:66px}}
 @media (max-width:575px){
   .site-header .site-container{gap:10px!important}
   .head-actions .btn-sun:not(.d-cart-btn){display:none!important}

@@ -862,7 +862,7 @@ body.no-scroll{overflow:hidden}
 .drawer-brand{flex:1;min-width:0;display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
 .drawer-title{flex:1;display:grid;min-width:0}
 .drawer-top .icon-btn{width:38px;height:38px}
-/* the name and "Working for humanity" stay on one line */
+/* the name and the line under it stay on one line */
 .drawer-title b,.drawer-title small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* dark mode: a moon in light mode, a sun in dark mode */
 .theme-btn .i-sun,html[data-theme="dark"] .theme-btn .i-moon{display:none}

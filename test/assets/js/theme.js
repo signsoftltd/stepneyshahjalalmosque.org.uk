@@ -4,7 +4,7 @@
    banner; otherwise it lasts until the browser is closed. */
 (function () {
   'use strict';
-  var KEY = 'hiuk-theme', root = document.documentElement;
+  var KEY = 'ssjm-theme', root = document.documentElement;
   function chosen() {
     try { return localStorage.getItem(KEY) || sessionStorage.getItem(KEY); } catch (e) { return null; }
   }

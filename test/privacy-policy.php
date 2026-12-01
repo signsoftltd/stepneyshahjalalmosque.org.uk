@@ -120,10 +120,10 @@ require __DIR__ . '/includes/header.php';
           <div class="tbl-wrap table-responsive"><table class="table pol-table">
             <thead><tr><th>Name</th><th>Category</th><th>Purpose</th><th>Duration</th></tr></thead>
             <tbody>
-              <tr><td><code>hiuk-consent</code></td><td>Strictly necessary</td><td>Stores your cookie choices</td><td>12 months</td></tr>
-              <tr><td><code>hiuk-cat</code></td><td>Preferences</td><td>Remembers the events category you last viewed</td><td>Until cleared</td></tr>
-              <tr><td><code>hiuk-theme</code></td><td>Preferences</td><td>Remembers whether you chose light or dark mode. Without Preferences consent it is kept only until you close the browser</td><td>Until cleared</td></tr>
-              <tr><td><code>hiuk-visit</code></td><td>Analytics</td><td>Only if you opt in. Marks the start of a visit so each page you view is added once to our anonymous daily visitor totals. No IP address or personal details are recorded, and the totals cannot identify you</td><td>Until you close the browser</td></tr>
+              <tr><td><code>ssjm-consent</code></td><td>Strictly necessary</td><td>Stores your cookie choices</td><td>12 months</td></tr>
+              <tr><td><code>ssjm-cat</code></td><td>Preferences</td><td>Remembers the events category you last viewed</td><td>Until cleared</td></tr>
+              <tr><td><code>ssjm-theme</code></td><td>Preferences</td><td>Remembers whether you chose light or dark mode. Without Preferences consent it is kept only until you close the browser</td><td>Until cleared</td></tr>
+              <tr><td><code>ssjm-visit</code></td><td>Analytics</td><td>Only if you opt in. Marks the start of a visit so each page you view is added once to our anonymous daily visitor totals. No IP address or personal details are recorded, and the totals cannot identify you</td><td>Until you close the browser</td></tr>
             </tbody>
           </table></div>
           <p><button class="btn site-btn btn-ind" type="button" data-cookie-settings>Manage cookie preferences</button></p>

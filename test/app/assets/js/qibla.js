@@ -9,7 +9,7 @@
     const CFG = window.HIUK_CONFIG || {};
     const $ = (id) => document.getElementById(id);
     const KAABA = { lat: 21.422487, lon: 39.826206 };
-    const MASJID = CFG.masjidLocation || { lat: 51.5299, lon: 0.0258, name: 'Stepney Shah Jalal Mosque, London' };
+    const MASJID = CFG.masjidLocation || { lat: 51.5200, lon: -0.0434, name: 'Stepney Shah Jalal Mosque, London' };
     const STORE_KEY = 'hiuk_app_location';
     const rad = (d) => d * Math.PI / 180, deg = (r) => r * 180 / Math.PI;
     const norm = (a) => ((a % 360) + 360) % 360;

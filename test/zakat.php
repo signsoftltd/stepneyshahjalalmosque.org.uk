@@ -16,7 +16,7 @@ require __DIR__ . '/includes/header.php';
   <div class="zk-print-head" aria-hidden="true" style="display:none">
     <div>
       <b>Zakat Calculation</b>
-      <span>Stepney Shah Jalal Mosque · 534 Barking Road, London E13 8QE · hefazotheislamuk.org</span>
+      <span>Stepney Shahjalal Mosque &amp; Cultural Centre · 81-83 Duckett Street, London E1 4TD · stepneyshahjalalmosque.org.uk</span>
       <span data-zk-print="date"></span>
     </div>
     <img src="assets/images/logo-full.png" alt="Stepney Shahjalal Mosque &amp; Cultural Centre" width="312" height="99" style="width:180px;height:auto;margin-left:auto;flex:none">

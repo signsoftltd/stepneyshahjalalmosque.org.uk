@@ -3,7 +3,7 @@
    only after the visitor opts in. Needs Bootstrap's JS bundle; reads window.HIUK_API from config.js. */
 (function () {
   'use strict';
-  var KEY = 'hiuk-consent', VERSION = 1, MAXAGE = 365 * 864e5;
+  var KEY = 'ssjm-consent', VERSION = 1, MAXAGE = 365 * 864e5;
   var state = null, mem = null;
   function read() {
     try { var r = JSON.parse(localStorage.getItem(KEY)); if (r && r.v === VERSION && Date.now() - r.ts < MAXAGE) return r; } catch (e) {}
@@ -15,7 +15,7 @@
     if (counted || !window.HIUK_API) return;
     counted = true;
     var visit = '1';
-    try { if (sessionStorage.getItem('hiuk-visit')) visit = '0'; else sessionStorage.setItem('hiuk-visit', '1'); }
+    try { if (sessionStorage.getItem('ssjm-visit')) visit = '0'; else sessionStorage.setItem('ssjm-visit', '1'); }
     catch (e) { visit = document.referrer && document.referrer.indexOf(location.host) !== -1 ? '0' : '1'; }
     var ref = '';
     try { var h = new URL(document.referrer).host; if (h !== location.host) ref = h; } catch (e) {}
@@ -33,7 +33,7 @@
   function save(prefs, analytics) {
     state = mem = { v: VERSION, ts: Date.now(), prefs: !!prefs, analytics: !!analytics };
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
-    if (!prefs) { try { localStorage.removeItem('hiuk-cat'); } catch (e) {} }
+    if (!prefs) { try { localStorage.removeItem('ssjm-cat'); } catch (e) {} }
     if (analytics) loadAnalytics();
     document.dispatchEvent(new CustomEvent('hiuk:consent', { detail: state }));
   }

@@ -19,7 +19,7 @@ require __DIR__ . '/includes/header.php';
     <div class="container site-container">
       <span class="kicker">Salah</span>
       <h1>Prayer <em>timetable</em></h1>
-      <p>Begins and Jama'ah times for every day of the month at our masjid on Barking Road, London.</p>
+      <p>Begins and Jama'ah times for every day of the month at our masjid on Duckett Street, Stepney Green.</p>
     </div>
   </section>
 

@@ -34,14 +34,14 @@ defined('HIUK') or exit;
 <meta property="og:url" content="<?= e(SITE_URL . '/' . ($page['path'] ?? '')) ?>">
 <meta property="og:title" content="<?= e($page['title']) ?>">
 <meta property="og:description" content="<?= e($page['description']) ?>">
-<meta property="og:image" content="<?= e(SITE_URL) ?>/assets/images/share.jpg">
+<meta property="og:image" content="<?= e(SITE_URL) ?>/assets/images/share.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Stepney Shah Jalal Mosque logo: working for humanity since 1999">
+<meta property="og:image:alt" content="Stepney Shahjalal Mosque &amp; Cultural Centre, 81-83 Duckett Street, London E1 4TD">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="<?= e($page['title']) ?>">
 <meta name="twitter:description" content="<?= e($page['description']) ?>">
-<meta name="twitter:image" content="<?= e(SITE_URL) ?>/assets/images/share.jpg">
+<meta name="twitter:image" content="<?= e(SITE_URL) ?>/assets/images/share.jpg?v=2">
 <link rel="stylesheet" href="<?= asset('assets/css/theme.css') ?>">
 
 <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>

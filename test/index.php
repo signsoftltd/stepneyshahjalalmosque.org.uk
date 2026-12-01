@@ -5,13 +5,13 @@ $page = [
 	'path' => '',
 	'donations' => true,
 	'title' => 'Stepney Shah Jalal Mosque',
-	'description' => 'Stepney Shah Jalal Mosque, working for humanity since 1999 — prayer times, Jumu\'ah, events, Islamic education, Zakat and community services.',
+	'description' => 'Stepney Shahjalal Mosque & Cultural Centre, serving Stepney Green since 1985 — prayer times, Jumu\'ah, news, Islamic education, Zakat and community services.',
 	'nav' => 'home',
 	'home' => true,
 	'og_type' => 'website',
 	'head' => <<<'HTML'
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Mosque","name":"Stepney Shah Jalal Mosque","foundingDate":"1999","description":"Mosque and Islamic community centre offering daily prayers, Jumu'ah, education, Zakat assistance and community welfare.","address":{"@type":"PostalAddress","streetAddress":"534 Barking Road","addressLocality":"London","postalCode":"E13 8QE","addressCountry":"GB"},"telephone":"+447878561130","email":"info@hefazotheislamuk.org"}
+{"@context":"https://schema.org","@type":"Mosque","name":"Stepney Shahjalal Mosque & Cultural Centre","alternateName":"Stepney Shah Jalal Mosque","url":"https://stepneyshahjalalmosque.org.uk/","foundingDate":"1985","description":"Mosque and Islamic cultural centre in Stepney Green offering daily prayers, Jumu'ah, Islamic education and community services.","address":{"@type":"PostalAddress","streetAddress":"81-83 Duckett Street","addressLocality":"London","postalCode":"E1 4TD","addressCountry":"GB"},"telephone":"+442072658603","email":"info@stepneyshahjalalmosque.org.uk"}
 </script>
 HTML,
 	'scripts' => [
@@ -36,7 +36,7 @@ require __DIR__ . '/includes/header.php';
      <div class="row site-row align-items-center gy-5 gx-lg-5">
       <div class="hero-copy stagger col-lg-6">
         <!-- Banner text, buttons and pictures can be changed in the admin panel (Banner); this is the built-in default -->
-        <span class="kicker" data-banner="kicker">Working for humanity · Est. 1999</span>
+        <span class="kicker" data-banner="kicker">Stepney Green · Est. 1985</span>
         <div class="bismillah" lang="ar" dir="rtl" data-banner="bismillah">بِسْمِ ٱللّٰهِ ٱلرَّحْمٰنِ ٱلرَّحِيمِ</div>
         <h1 id="hero-title" data-banner="heading">Welcome to <em>Stepney Shah Jalal</em> <span style="white-space:nowrap">Mosque</span></h1>
         <p class="hero-sub" data-banner="subtitle">Serving our community through worship, education and unity. A house of prayer and a home for every generation.</p>
@@ -250,7 +250,7 @@ require __DIR__ . '/includes/header.php';
         <!-- Text can be changed in the admin panel (Home Page > About Section); this is the built-in default -->
         <span class="kicker" data-about="kicker">About the mosque</span>
         <h2 id="about-title" data-about="heading">A place of worship, <em>learning</em> and belonging</h2>
-        <p data-about="body">[Add your history here: who founded the mosque and how it has grown.] Stepney Shah Jalal Mosque was established in 1999 and has worked for humanity ever since, welcoming worshippers and serving families across East London every day of the week.</p>
+        <p data-about="body">From prayers in residents’ homes in 1980 to a purpose-built Mosque for more than 3000 worshippers, Stepney Shahjalal Mosque &amp; Cultural Centre has served families in Stepney Green and across East London for over forty years.</p>
         <blockquote class="quote" data-about="quote">“Our doors are open to everyone who seeks the remembrance of Allah, and to every neighbour who needs a hand.”</blockquote>
         <div class="values row site-row row-cols-2 row-cols-sm-4" aria-label="Our values" data-about="values">
           <div class="value col"><b>Ihsan</b><span>Excellence in worship and service</span></div>
@@ -406,7 +406,7 @@ require __DIR__ . '/includes/header.php';
         <p class="lede">Quick answers about prayers, services, giving and visiting. Can't find what you need? We're glad to help.</p>
         <div class="faq-help">
           <b>Still have a question?</b>
-          <p>Call us on 07878 561130 or send a message and a member of the team will get back to you.</p>
+          <p>Call us on 020 7265 8603 or send a message and a member of the team will get back to you.</p>
           <a class="btn site-btn btn-ind" href="contact">Contact us<svg class="ico arr"><use href="#i-arrow"/></svg></a>
         </div>
       </div>

@@ -4,7 +4,7 @@ require __DIR__ . '/includes/init.php';
 $page = [
 	'path' => 'gallery',
 	'title' => 'Gallery | Stepney Shah Jalal Mosque',
-	'description' => 'Photos from Stepney Shah Jalal Mosque: prayers, classes, events and community life at our masjid on Barking Road, London.',
+	'description' => 'Photos from Stepney Shah Jalal Mosque: prayers, classes, events and community life at our masjid on Duckett Street, Stepney Green.',
 	'scripts' => [
 		'assets/js/gallery.js',
 	],

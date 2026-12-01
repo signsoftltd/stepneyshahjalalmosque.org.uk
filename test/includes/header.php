@@ -8,6 +8,9 @@ defined('HIUK') or exit;
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#006738">
+<?php /* day mode always opens: "only light" stops phones darkening the page themselves (Chrome's auto dark mode,
+   Samsung Internet, Android's in-app web view) when the phone is set to dark. The site's own night mode is still there. */ ?>
+<meta name="color-scheme" content="only light">
 <?php if (app_theme() === ''): /* inside the app, the app chooses light or dark */ ?>
 <script src="<?= asset('assets/js/theme.js') ?>"></script>
 <?php endif; ?>

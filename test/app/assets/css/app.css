@@ -18,7 +18,7 @@
   --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
   --tabs-h:68px;  /* the tab bar's height (it reaches the screen's bottom edge, over the safe area) */
   --gutter:8px;   /* space between the screen's left/right edges and the content */
-  color-scheme:light;
+  color-scheme:only light;  /* "only": the phone must not darken the app itself when it is set to dark */
 }
 html[data-theme="dark"]{
   --bg:#111315; --card:#1C1F23; --stone:#181B1E;

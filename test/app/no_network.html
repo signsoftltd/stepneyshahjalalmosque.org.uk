@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>You're offline</title>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<style>
+:root{--bg:#F1F4F6;--ink:#121A16;--muted:#5A6660;--ico:#467C12;--btn:#006738}
+html[data-theme="dark"]{--bg:#111315;--ink:#ECF3EF;--muted:#A5B3AB;--ico:#A6D46A;--btn:#14844C}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--muted);font:400 16px/1.5 'Hanken Grotesk',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+.msg{min-height:100%;display:grid;justify-items:center;align-content:center;gap:10px;padding:24px;text-align:center}
+.msg svg{width:44px;height:44px;color:var(--ico)}
+h2{margin:0;font:400 26px 'Instrument Serif',Georgia,serif;color:var(--ink)}
+p{margin:0;max-width:30ch}
+button{margin-top:6px;padding:12px 22px;border:0;border-radius:99px;background:var(--btn);color:#fff;font:600 16px 'Hanken Grotesk',system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div class="msg">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 5.17-2.39M19 12.55a11 11 0 0 0-2.1-1.4M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01M2 8.82a15 15 0 0 1 4.17-2.65M22 8.82a15 15 0 0 0-11.29-3.76M2 2l20 20"/></svg>
+  <h2>You're offline</h2>
+  <p>This page needs an internet connection. Please connect and try again.</p>
+  <button type="button" id="retry">Try again</button>
+</div>
+<script>
+var t = new URLSearchParams(location.search).get('theme');
+if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+document.getElementById('retry').addEventListener('click', function () {
+  if (window.Android && Android.retry) Android.retry();
+});
+</script>
+</body>
+</html>

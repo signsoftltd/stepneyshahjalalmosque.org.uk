@@ -12,6 +12,7 @@
 
   const pad = (n) => String(n).padStart(2, '0');
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const DATE_FMT = {};
   HIUK.util = {
     pad,
     esc,
@@ -29,7 +30,13 @@
     at: (date, hm) => { const t = new Date(date); const [h, m] = hm.split(':').map(Number); t.setHours(h, m, 0, 0); return t; },
     addDays: (date, n) => { const d = new Date(date); d.setDate(d.getDate() + n); return d; },
     sameDay: (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(),
-    dateText: (d, opts) => d.toLocaleDateString('en-GB', opts),
+    // one Intl formatter per set of options (toLocaleDateString builds a new one on every call: slow in a webview,
+    // and the year timetable asks for hundreds of dates)
+    dateText: (d, opts) => {
+      const key = opts ? JSON.stringify(opts) : '';
+      const f = DATE_FMT[key] || (DATE_FMT[key] = new Intl.DateTimeFormat('en-GB', opts));
+      return f.format(d);
+    },
     arDigits: (n) => String(n).replace(/\d/g, (c) => '٠١٢٣٤٥٦٧٨٩'[c])
   };
 
@@ -72,7 +79,7 @@
     home: '<path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/>',
     pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
     external: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
-    wifi: '<path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>',
+    wifi: '<path d="M5 12.55a11 11 0 0 1 5.17-2.39M19 12.55a11 11 0 0 0-2.1-1.4M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01M2 8.82a15 15 0 0 1 4.17-2.65M22 8.82a15 15 0 0 0-11.29-3.76M2 2l20 20"/>',
     share: '<path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
     download: '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/>',

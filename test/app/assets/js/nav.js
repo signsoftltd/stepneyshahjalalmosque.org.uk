@@ -132,6 +132,16 @@
     });
     document.addEventListener('htmx:beforeRequest', (e) => {
       if (e.detail.target !== document.getElementById('view')) return;
+      // the side menu is open: let it slide shut first, then load the screen (a heavy one would freeze the animation)
+      const drawer = document.getElementById('drawer');
+      if (drawer && !drawer.hidden && HIUK.menu) {
+        e.preventDefault();
+        const n = next || { url: new URL(e.detail.pathInfo.requestPath, location.href).href, fromHistory: false };
+        next = null;
+        HIUK.menu.close();
+        setTimeout(() => go(n.url, n.fromHistory), 300);
+        return;
+      }
       // a tapped link (go() has set it already for the back button)
       if (!next) next = { url: new URL(e.detail.pathInfo.requestPath, location.href).href, fromHistory: false };
       // remember where this screen was scrolled to, for coming back

@@ -121,7 +121,8 @@
       const s = HIUK.times.source;
       const text = s === 'builtin' ? 'Offline: showing the timetable built into the app. Connect to the internet to update.'
         : s === 'none' ? 'Prayer times could not be loaded. Please connect to the internet.' : '';
-      $('status').textContent = text;
+      $('status').innerHTML = text ? '<svg class="ico status-ico"><use href="#i-wifi"/></svg>' : '';
+      $('status').append(text);
       $('status').hidden = !text;
     }
 

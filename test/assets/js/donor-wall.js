@@ -12,6 +12,9 @@
   const status = document.getElementById('dwStatus');
   const empty = document.getElementById('dwEmpty');
   const more = document.getElementById('dwMore');
+  const box = document.getElementById('dwList');   // the whole list, hidden until "View Donor Wall" is pressed
+  const openBtn = document.getElementById('dwOpen');
+  const closed = () => !!(box && box.hidden);
 
   let all = [];
   try { all = JSON.parse(dataEl.textContent) || []; } catch (e) { return; } // keep the plaques already in the page
@@ -29,6 +32,7 @@
   let fittedTo = -1; // the wall width the honeycomb was last sized for
   const phone = window.matchMedia('(max-width: 576px)');
   function fit() {
+    if (closed()) return; // nothing to measure while the list is hidden; sized when it opens
     const li = grid.querySelector('li');
     if (!li) return;
     // On phones: two plaques per row filling the wall, i.e. 2.5 plaques plus 5 margins across
@@ -70,6 +74,7 @@
   // Load the next batch when the "Loading more" line comes within 600px of the bottom of the screen
   // (repeats until the screen is filled, e.g. on tall screens)
   function check() {
+    if (closed()) return; // the list is hidden: load nothing more
     // the wall's width can change without a resize event (e.g. when the page scrollbar appears)
     if (!hive.hidden && hive.clientWidth !== fittedTo) fit();
     let guard = 20;
@@ -128,6 +133,24 @@
     .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then((data) => { if (data && data.success && Array.isArray(data.donors)) useList(data.donors); })
     .catch(() => {}); // keep the built-in list
+
+  // "View Donor Wall" shows the list; pressed again ("Hide Donor Wall") it hides it
+  if (box && openBtn) {
+    const label = openBtn.querySelector('span');
+    openBtn.addEventListener('click', () => {
+      const open = box.hidden;
+      box.hidden = !open;
+      openBtn.setAttribute('aria-expanded', String(open));
+      if (label) label.textContent = open ? 'Hide Donor Wall' : 'View Donor Wall';
+      if (open) {
+        fit();
+        update();
+        check();
+      }
+    });
+  } else if (box) {
+    box.hidden = false; // no button: always show the list
+  }
 
   fit();
   update();

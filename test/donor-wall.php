@@ -66,6 +66,12 @@ require __DIR__ . '/includes/header.php';
         <figcaption><span class="en">“The example of those who spend their wealth in the way of Allah is like a seed that grows seven ears, each bearing a hundred grains. And Allah multiplies for whom He wills.”</span><br><small>Al-Baqarah · 2:261</small></figcaption>
       </figure>
 
+      <!-- The donor list stays hidden until this button is pressed (assets/js/donor-wall.js); pressing it again hides it -->
+      <div class="dw-open-wrap">
+        <button class="btn site-btn btn-sun site-btn-lg dw-open" id="dwOpen" type="button" aria-expanded="false" aria-controls="dwList"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span>View Donor Wall</span></button>
+      </div>
+
+      <div class="dw-list" id="dwList" hidden>
       <div class="dw-tools">
         <label class="dw-search">
           <span class="visually-hidden">Search donors by name or street</span>
@@ -94,6 +100,7 @@ require __DIR__ . '/includes/header.php';
         <div class="dw-more" id="dwMore" role="status"<?= $count > DONOR_BATCH ? '' : ' hidden' ?>><span class="dw-spinner" aria-hidden="true"></span>Loading more donors…</div>
         <p class="dw-empty" id="dwEmpty" hidden>No donors found. Try a different name or street.</p>
         <script type="application/json" id="dwData" data-batch="<?= DONOR_BATCH ?>"><?= json_encode($donor_data, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+      </div>
       </div>
     </div>
   </section>

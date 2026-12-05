@@ -66,20 +66,19 @@ require __DIR__ . '/includes/header.php';
         <figcaption><span class="en">“The example of those who spend their wealth in the way of Allah is like a seed that grows seven ears, each bearing a hundred grains. And Allah multiplies for whom He wills.”</span><br><small>Al-Baqarah · 2:261</small></figcaption>
       </figure>
 
-      <!-- The donor list stays hidden until this button is pressed (assets/js/donor-wall.js); pressing it again hides it -->
+      <!-- The donor list stays hidden until this button is pressed (assets/js/donor-wall.js); pressing it again hides it.
+           The search is always there beside it; typing in it opens the list with the matches. -->
       <div class="dw-open-wrap">
         <button class="btn site-btn btn-sun site-btn-lg dw-open" id="dwOpen" type="button" aria-expanded="false" aria-controls="dwList"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span>View Donor Wall</span></button>
-      </div>
-
-      <div class="dw-list" id="dwList" hidden>
-      <div class="dw-tools">
         <label class="dw-search">
           <span class="visually-hidden">Search donors by name or street</span>
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="search" id="dwSearch" placeholder="Search by name or street" autocomplete="off">
+          <input type="search" id="dwSearch" placeholder="Search by name or street" autocomplete="off" aria-controls="dwList">
         </label>
-        <p class="dw-status" id="dwStatus" aria-live="polite">Showing all <?= $count ?> donors</p>
       </div>
+
+      <div class="dw-list" id="dwList" hidden>
+      <p class="dw-status" id="dwStatus" aria-live="polite">Showing all <?= $count ?> donors</p>
 
       <div class="dw-wall">
         <div class="dw-sign">

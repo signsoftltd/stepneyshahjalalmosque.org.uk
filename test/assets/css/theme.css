@@ -1559,7 +1559,10 @@ html[data-theme="dark"] .tr-card:hover{border-color:var(--line-2)}
 .dw-verse .ar{text-align:center}
 .dw-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:24px}
 /* "View Donor Wall": the list is hidden until it is pressed */
-.dw-open-wrap{display:flex;justify-content:center;margin:0 0 clamp(28px,4vw,44px)}
+/* the button and the search side by side (stacked on phones) */
+.dw-open-wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 16px;margin:0 0 clamp(24px,3.5vw,36px)}
+.dw-open-wrap .dw-search input{height:58px}
+.dw-list>.dw-status{margin:0 0 20px;text-align:center}
 .dw-open{gap:10px}
 .dw-open .ico{width:20px;height:20px}
 .dw-list[hidden]{display:none!important}
@@ -1640,6 +1643,8 @@ html[data-theme="dark"] .dw-plaque::before{inset:-14% -16%;background:radial-gra
   /* the search box and the count, one above the other, centred */
   .dw-tools{flex-direction:column;justify-content:center;text-align:center}
   .dw-search{flex:0 0 auto;width:100%}
+  .dw-open-wrap{flex-direction:column;align-items:stretch}
+  .dw-open-wrap .dw-open{width:100%}
   .dw-sign{padding:16px 40px 14px}
   .dw-sign-sub{font-size:10px;letter-spacing:.1em}
   .dw-bolt{left:12px;width:10px;height:10px;margin-top:-5px}

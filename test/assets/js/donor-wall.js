@@ -15,6 +15,14 @@
   const box = document.getElementById('dwList');   // the whole list, hidden until "View Donor Wall" is pressed
   const openBtn = document.getElementById('dwOpen');
   const closed = () => !!(box && box.hidden);
+  function setOpen(open) {
+    if (!box || !openBtn) return;
+    box.hidden = !open;
+    openBtn.setAttribute('aria-expanded', String(open));
+    const label = openBtn.querySelector('span');
+    if (label) label.textContent = open ? 'Hide Donor Wall' : 'View Donor Wall';
+    if (open) { fit(); update(); check(); } // fit/update/check are defined below; only called after load
+  }
 
   let all = [];
   try { all = JSON.parse(dataEl.textContent) || []; } catch (e) { return; } // keep the plaques already in the page
@@ -105,6 +113,7 @@
   if (input) {
     let timer;
     input.addEventListener('input', function () {
+      if (closed() && input.value.trim()) setOpen(true); // searching opens the list, so the matches show
       clearTimeout(timer);
       timer = setTimeout(search, 150);
     });
@@ -136,18 +145,7 @@
 
   // "View Donor Wall" shows the list; pressed again ("Hide Donor Wall") it hides it
   if (box && openBtn) {
-    const label = openBtn.querySelector('span');
-    openBtn.addEventListener('click', () => {
-      const open = box.hidden;
-      box.hidden = !open;
-      openBtn.setAttribute('aria-expanded', String(open));
-      if (label) label.textContent = open ? 'Hide Donor Wall' : 'View Donor Wall';
-      if (open) {
-        fit();
-        update();
-        check();
-      }
-    });
+    openBtn.addEventListener('click', () => setOpen(box.hidden));
   } else if (box) {
     box.hidden = false; // no button: always show the list
   }

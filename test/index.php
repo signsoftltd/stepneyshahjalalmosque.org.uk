@@ -316,7 +316,9 @@ require __DIR__ . '/includes/header.php';
   </section>
 
   <!-- ============ Ramadan Giving (Sign Soft donation app, causes 439-442) ============ -->
-  <section class="section wrap gv-home" id="ramadan-giving" aria-labelledby="gv-ramadan-title">
+  <!-- Ramadan Giving and Hajj Giving are switched on/off in the admin panel (Home Page > Giving Sections);
+       hidden until banner.js has checked, and shown if the admin panel can't be reached -->
+  <section class="section wrap gv-home" id="ramadan-giving" aria-labelledby="gv-ramadan-title" data-giving="ramadan" hidden>
     <div class="container site-container">
       <div class="sec-head d-flex flex-wrap align-items-end justify-content-between">
         <div class="intro"><span class="kicker">Ramadan Giving</span><h2 id="gv-ramadan-title">Give every night of <em>Ramadan</em></h2></div>
@@ -327,7 +329,7 @@ require __DIR__ . '/includes/header.php';
   </section>
 
   <!-- ============ Hajj Giving (Sign Soft donation app, causes 443-444) ============ -->
-  <section class="section wrap band gv-home" id="hajj-giving" aria-labelledby="gv-hajj-title">
+  <section class="section wrap band gv-home" id="hajj-giving" aria-labelledby="gv-hajj-title" data-giving="hajj" hidden>
     <div class="container site-container">
       <div class="sec-head d-flex flex-wrap align-items-end justify-content-between">
         <div class="intro"><span class="kicker">Hajj Giving</span><h2 id="gv-hajj-title">Give through the days of <em>Dhul Hijjah</em></h2></div>

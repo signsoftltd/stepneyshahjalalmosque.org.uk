@@ -69,6 +69,18 @@
     if (images.about) aboutPicture(images.about);
     if (b.about_section) aboutText(b.about_section);
     if (b.appeal) appeal(b.appeal);
+    giving(b.giving);
+  }
+
+  // "Ramadan Giving" and "Hajj Giving" (Home Page > Giving Sections): index.php starts them hidden;
+  // each is shown unless it is switched off (and both are shown if the settings can't be loaded)
+  function giving(g) {
+    document.querySelectorAll('[data-giving]').forEach((sec) => {
+      sec.hidden = !!g && g[sec.dataset.giving] === false;
+    });
+    // the band (tinted) background alternates: keep it on the last giving section shown, after the plain Friday Giving band
+    const shown = Array.from(document.querySelectorAll('.gv-home:not([hidden])'));
+    document.querySelectorAll('.gv-home').forEach((sec) => sec.classList.toggle('band', shown.length > 1 && sec === shown[1]));
   }
 
   // "Current appeal" (Home Page > Appeal): shown only when switched on in the admin panel
@@ -194,5 +206,5 @@
   fetch(API, { headers: { Accept: 'application/json' } })
     .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then((data) => { if (data && data.success) apply(data); })
-    .catch(() => {}); // keep the built-in banner
+    .catch(() => giving(null)); // keep the built-in banner; show the giving sections
 })();

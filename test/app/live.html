@@ -53,9 +53,11 @@
       <p class="lv-tip" id="lvTip" hidden>Tip: tap the full-screen button in the video, or turn your phone sideways, for a bigger picture.</p>
 
       <!-- Live audio (e.g. Mixlr), always shown, the same player as on the website above the footer.
-           live.js loads it through the website's player page (config.js liveAudioUrl), which shows the player set
-           in the admin panel (Live Audio); the Mixlr player itself doesn't load inside the app's local files. -->
-      <section class="lv-card lv-radio" id="lvAudio" aria-label="Live audio"></section>
+           It is the website's player page (also config.js liveAudioUrl), which shows the player set in the admin panel
+           (Live Audio); the Mixlr player itself doesn't load inside the app's local files. live.js sets its height. -->
+      <section class="lv-card lv-radio" id="lvAudio" aria-label="Live audio">
+        <iframe src="https://stepneyshahjalalmosque.org.uk/test/live-audio-player.html" title="Stepney Shahjalal Mosque live audio" frameborder="0" scrolling="no" height="200px" width="100%"></iframe>
+      </section>
     </main>
   </div>
   </div>

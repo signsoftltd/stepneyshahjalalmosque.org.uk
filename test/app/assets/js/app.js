@@ -1,7 +1,7 @@
 /* Stepney Shah Jalal Mosque app: shared by every screen.
    - helpers (formatting, saved data), the background pattern and light/dark theme
    - the parts every screen has, added here so each page stays short: icons, the bottom tabs
-     (Home, Tasbih, Donate, Qibla, Settings), the side menu (menu button) and sharing the app (share button)
+     (Home, Tasbih, Donate, Live, Settings), the side menu (menu button) and sharing the app (share button)
    A page's content is <div class="view" data-page="time"> (nav.js swaps it with HTMX), and its header buttons
    have data-menu-open / data-share. HIUK.shell.view() does the per-screen parts each time a screen is shown.
    Plain scripts (no modules) so the app also runs from local files inside the Android and iOS apps. */
@@ -131,7 +131,7 @@
     { key: 'home', label: 'Home', icon: 'home', href: 'index.html' },
     { key: 'tasbih', label: 'Tasbih', icon: 'beads', href: 'tasbih.html' },
     { key: 'donate', label: 'Donate', icon: 'donate', href: 'donate.html' },
-    { key: 'qibla', label: 'Qibla', icon: 'compass', href: 'qibla.html' },
+    { key: 'live', label: 'Live', icon: 'live', href: 'live.html' },
     { key: 'settings', label: 'Settings', icon: 'gear', href: 'settings.html' }
   ];
   // Side menu (the logo goes to the home screen). web: a website page shown in the app (config.js webPages);

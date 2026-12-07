@@ -64,35 +64,36 @@
       if (!current && !document.hidden) timer = setTimeout(() => check(false), EVERY);
     }
 
-    // Live audio player under the video (admin panel > Live Audio: { success, enabled, custom, src, height }).
-    // Always shown: live.html has the default player, swapped for the admin panel's when it differs
-    // (the API gives the default when the switch is off or there is no code). Asked each time this screen is shown.
-    function audio() {
+    // Live audio player under the video, always shown. The Mixlr player doesn't load inside the app's local files,
+    // so this shows the website's player page (config.js liveAudioUrl), which picks the player set in the admin panel
+    // (Live Audio). The player's height comes from the admin panel too ({ success, height }, e.g. "200px").
+    const AUDIO_URL = CFG.liveAudioUrl || 'https://stepneyshahjalalmosque.org.uk/test/live-audio-player.html';
+    function audio(reload) {
       const box = $('lvAudio');
-      if (!box || !CFG.apiUrl) return;
+      if (!box) return;
+      let f = box.querySelector('iframe');
+      if (!f) {
+        f = document.createElement('iframe');
+        f.title = 'Stepney Shahjalal Mosque live audio';
+        f.setAttribute('frameborder', '0');
+        f.setAttribute('scrolling', 'no');
+        f.setAttribute('width', '100%');
+        f.setAttribute('height', '200px');
+        f.src = AUDIO_URL;
+        box.appendChild(f);
+      } else if (reload) {
+        f.src = AUDIO_URL; // e.g. back online after loading without a connection
+      }
+      if (!CFG.apiUrl) return;
       fetch(CFG.apiUrl + '/live-audio', { headers: { Accept: 'application/json' }, cache: 'no-store' })
         .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then((d) => {
-          if (!d || !d.success || !/^https:\/\//i.test(d.src || '')) return; // keep the player that is there
-          let f = box.querySelector('iframe');
-          if (!f || f.getAttribute('src') !== d.src) {
-            // the iframe is built here from the address and height only
-            f = document.createElement('iframe');
-            f.src = d.src;
-            f.title = 'Stepney Shahjalal Mosque live audio';
-            f.setAttribute('frameborder', '0');
-            f.setAttribute('scrolling', 'no');
-            f.setAttribute('width', '100%');
-            box.replaceChildren(f);
-          }
-          f.setAttribute('height', /^\d{2,4}(px|%)$/.test(d.height || '') ? d.height : '200px');
-        })
-        .catch(() => {}); // keep whatever is showing
+        .then((d) => { if (d && d.success && /^\d{2,4}px$/.test(d.height || '')) f.setAttribute('height', d.height); })
+        .catch(() => {}); // keep 200px
     }
 
     $('lvCheck').addEventListener('click', () => check(true));
     v.on(document, 'visibilitychange', () => { if (!document.hidden) check(false); else clearTimeout(timer); });
-    v.on(window, 'online', () => { check(false); audio(); });
+    v.on(window, 'online', () => { check(false); audio(true); });
     v.on(window, 'offline', () => { if (!current) show('offline'); });
     v.cleanup(() => clearTimeout(timer));
 

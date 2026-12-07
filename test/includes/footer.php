@@ -6,7 +6,7 @@ defined('HIUK') or exit;
 <!-- ============ Live audio from Mixlr (every page, just above the footer; also in the app's Live Stream screen) ============ -->
 <section class="mixlr wrap" aria-label="Live audio on Mixlr">
   <div class="container site-container">
-    <iframe src="https://channel-246140.mixlr.com/embed" title="Stepney Shahjalal Mosque live audio on Mixlr" frameborder="0" scrolling="no" height="200px" width="100%"></iframe><small><a href="https://mixlr.com/" style="color:#1a1a1a;display:block;font-family:Helvetica,sans-serif;font-size:11px;text-align:left;padding: 4px 0;">Stepney Shahjalal Mosque is on Mixlr</a></small>
+    <iframe src="https://channel-246140.mixlr.com/embed" title="Stepney Shahjalal Mosque live audio on Mixlr" frameborder="0" scrolling="no" height="200px" width="100%"></iframe>
   </div>
 </section>
 <!-- ============ Footer ============ -->

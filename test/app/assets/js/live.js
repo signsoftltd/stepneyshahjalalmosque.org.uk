@@ -64,32 +64,38 @@
       if (!current && !document.hidden) timer = setTimeout(() => check(false), EVERY);
     }
 
-    // Live audio player under the video, always shown; the same as the website's (assets/js/live-audio.js):
-    // live.html has the default player, swapped for the one the admin panel (Live Audio) gives
-    // ({ success, src, height }; the default when its switch is off or there is no code). Kept if it can't be loaded.
-    function audio(reload) {
+    // Live audio player under the video, always shown. Same rules as the website (assets/js/live-audio.js),
+    // from the admin panel (Live Audio): GET /api/public/live-audio -> { success, enabled, custom, src, height }
+    //   switch on (enabled) and embed code entered (custom): that player
+    //   switch off, no code, or the settings can't be loaded: the default player (as in live.html)
+    const AUDIO_DEFAULT = { src: 'https://channel-246140.mixlr.com/embed', height: '200px' };
+    function audioPlayer(p, reload) {
       const box = $('lvAudio');
-      if (!box || !CFG.apiUrl) return;
+      if (!box) return;
+      let f = box.querySelector('iframe');
+      if (!f || f.getAttribute('src') !== p.src) {
+        // the iframe is built here from the address and height only
+        f = document.createElement('iframe');
+        f.src = p.src;
+        f.title = 'Stepney Shahjalal Mosque live audio';
+        f.setAttribute('frameborder', '0');
+        f.setAttribute('scrolling', 'no');
+        f.setAttribute('width', '100%');
+        box.replaceChildren(f);
+      } else if (reload) {
+        f.src = p.src; // back online after loading without a connection
+      }
+      f.setAttribute('height', p.height);
+    }
+    function audio(reload) {
+      if (!CFG.apiUrl) { audioPlayer(AUDIO_DEFAULT, reload); return; }
       fetch(CFG.apiUrl + '/live-audio', { headers: { Accept: 'application/json' }, cache: 'no-store' })
         .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then((d) => {
-          if (!d || !d.success || !/^https:\/\//i.test(d.src || '')) return;
-          let f = box.querySelector('iframe');
-          if (!f || f.getAttribute('src') !== d.src) {
-            // the iframe is built here from the address and height only
-            f = document.createElement('iframe');
-            f.src = d.src;
-            f.title = 'Stepney Shahjalal Mosque live audio';
-            f.setAttribute('frameborder', '0');
-            f.setAttribute('scrolling', 'no');
-            f.setAttribute('width', '100%');
-            box.replaceChildren(f);
-          } else if (reload) {
-            f.src = d.src; // back online after loading without a connection
-          }
-          f.setAttribute('height', /^\d{2,4}(px|%)$/.test(d.height || '') ? d.height : '200px');
+          const own = d && d.success && d.enabled && d.custom && /^https:\/\//i.test(d.src || '');
+          audioPlayer(own ? { src: d.src, height: /^\d{2,4}(px|%)$/.test(d.height || '') ? d.height : '200px' } : AUDIO_DEFAULT, reload);
         })
-        .catch(() => {}); // keep the player that is there
+        .catch(() => audioPlayer(AUDIO_DEFAULT, reload));
     }
 
     $('lvCheck').addEventListener('click', () => check(true));

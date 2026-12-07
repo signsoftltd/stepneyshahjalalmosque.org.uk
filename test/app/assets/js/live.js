@@ -64,15 +64,16 @@
       if (!current && !document.hidden) timer = setTimeout(() => check(false), EVERY);
     }
 
-    // Live audio player under the video (admin panel > Live Audio: { success, show, src, height }).
-    // Asked once each time this screen is shown; hidden when switched off, without code, or offline.
+    // Live audio player under the video (admin panel > Live Audio: { success, enabled, custom, src, height }).
+    // Always shown: live.html has the default player, swapped for the admin panel's when it differs
+    // (the API gives the default when the switch is off or there is no code). Asked each time this screen is shown.
     function audio() {
       const box = $('lvAudio');
       if (!box || !CFG.apiUrl) return;
       fetch(CFG.apiUrl + '/live-audio', { headers: { Accept: 'application/json' }, cache: 'no-store' })
         .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then((d) => {
-          if (!d || !d.success || !d.show || !/^https:\/\//i.test(d.src || '')) { box.replaceChildren(); box.hidden = true; return; }
+          if (!d || !d.success || !/^https:\/\//i.test(d.src || '')) return; // keep the player that is there
           let f = box.querySelector('iframe');
           if (!f || f.getAttribute('src') !== d.src) {
             // the iframe is built here from the address and height only
@@ -84,8 +85,7 @@
             f.setAttribute('width', '100%');
             box.replaceChildren(f);
           }
-          f.style.height = /^\d{2,4}(px|%)$/.test(d.height || '') ? d.height : '200px';
-          box.hidden = false;
+          f.setAttribute('height', /^\d{2,4}(px|%)$/.test(d.height || '') ? d.height : '200px');
         })
         .catch(() => {}); // keep whatever is showing
     }

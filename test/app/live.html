@@ -52,9 +52,11 @@
 
       <p class="lv-tip" id="lvTip" hidden>Tip: tap the full-screen button in the video, or turn your phone sideways, for a bigger picture.</p>
 
-      <!-- Live audio (e.g. Mixlr), set in the admin panel (Live Audio); live.js puts the player here.
-           The same player is on the website above the footer. Hidden when switched off or there is no code. -->
-      <section class="lv-card lv-radio" id="lvAudio" aria-label="Live audio" hidden></section>
+      <!-- Live audio (e.g. Mixlr), always shown: this is the default player; live.js swaps in the admin panel's
+           (Live Audio) when it is switched on. The same player is on the website above the footer. -->
+      <section class="lv-card lv-radio" id="lvAudio" aria-label="Live audio">
+        <iframe src="https://channel-246140.mixlr.com/embed" title="Stepney Shahjalal Mosque live audio" frameborder="0" scrolling="no" height="200px" width="100%"></iframe>
+      </section>
     </main>
   </div>
   </div>

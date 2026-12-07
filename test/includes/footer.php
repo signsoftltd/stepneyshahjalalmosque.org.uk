@@ -4,9 +4,11 @@ defined('HIUK') or exit;
 ?>
 <?php if (!in_app()): /* inside the mobile app: no footer */ ?>
 <!-- ============ Live audio (every page, just above the footer; also in the app's Live Stream screen) ============ -->
-<!-- The player and its on/off switch are set in the admin panel (Live Audio); assets/js/live-audio.js puts it here -->
-<section class="mixlr wrap" id="liveAudio" aria-label="Live audio" hidden>
-  <div class="container site-container" id="liveAudioBox"></div>
+<!-- Always shown: this is the default player; assets/js/live-audio.js swaps in the admin panel's (Live Audio) when it is switched on -->
+<section class="mixlr wrap" id="liveAudio" aria-label="Live audio">
+  <div class="container site-container" id="liveAudioBox">
+    <iframe src="https://channel-246140.mixlr.com/embed" title="Stepney Shahjalal Mosque live audio" frameborder="0" scrolling="no" height="200px" width="100%" loading="lazy"></iframe>
+  </div>
 </section>
 <!-- ============ Footer ============ -->
 <footer class="footer wrap on-dark">

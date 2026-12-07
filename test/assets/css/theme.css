@@ -1656,3 +1656,7 @@ html[data-theme="dark"] .dw-plaque::before{inset:-14% -16%;background:radial-gra
 .dw-more[hidden]{display:none}
 .dw-spinner{width:18px;height:18px;border-radius:50%;border:2px solid var(--line-2);border-top-color:#B08A47;animation:pl-spin .8s linear infinite}
 @media (prefers-reduced-motion:reduce){.dw-spinner{animation:none}}
+
+/* Mixlr live audio player, on every page just above the footer (includes/footer.php) */
+.mixlr{padding:clamp(28px,4vw,48px) 0 clamp(16px,2.5vw,28px)}
+.mixlr iframe{display:block;border:0}

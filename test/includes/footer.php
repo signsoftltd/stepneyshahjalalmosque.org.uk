@@ -3,11 +3,10 @@
 defined('HIUK') or exit;
 ?>
 <?php if (!in_app()): /* inside the mobile app: no footer */ ?>
-<!-- ============ Live audio from Mixlr (every page, just above the footer; also in the app's Live Stream screen) ============ -->
-<section class="mixlr wrap" aria-label="Live audio on Mixlr">
-  <div class="container site-container">
-    <iframe src="https://channel-246140.mixlr.com/embed" title="Stepney Shahjalal Mosque live audio on Mixlr" frameborder="0" scrolling="no" height="200px" width="100%"></iframe>
-  </div>
+<!-- ============ Live audio (every page, just above the footer; also in the app's Live Stream screen) ============ -->
+<!-- The player and its on/off switch are set in the admin panel (Live Audio); assets/js/live-audio.js puts it here -->
+<section class="mixlr wrap" id="liveAudio" aria-label="Live audio" hidden>
+  <div class="container site-container" id="liveAudioBox"></div>
 </section>
 <!-- ============ Footer ============ -->
 <footer class="footer wrap on-dark">
@@ -67,6 +66,7 @@ defined('HIUK') or exit;
 <script src="<?= asset('assets/js/recaptcha.js') ?>"></script>
 <?php if (!in_app()): /* inside the app: no notices popup, cookie banner or visit counting, and the app has its own prayer times */ ?>
 <script src="<?= asset('assets/js/notices.js') ?>" defer></script>
+<script src="<?= asset('assets/js/live-audio.js') ?>" defer></script>
 <script src="<?= asset('assets/js/consent.js') ?>"></script>
 <script src="<?= asset('assets/js/prayer-times.js') ?>"></script>
 <?php if (!is_home()): ?>

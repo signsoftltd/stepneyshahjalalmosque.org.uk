@@ -64,13 +64,40 @@
       if (!current && !document.hidden) timer = setTimeout(() => check(false), EVERY);
     }
 
+    // Live audio player under the video (admin panel > Live Audio: { success, show, src, height }).
+    // Asked once each time this screen is shown; hidden when switched off, without code, or offline.
+    function audio() {
+      const box = $('lvAudio');
+      if (!box || !CFG.apiUrl) return;
+      fetch(CFG.apiUrl + '/live-audio', { headers: { Accept: 'application/json' }, cache: 'no-store' })
+        .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then((d) => {
+          if (!d || !d.success || !d.show || !/^https:\/\//i.test(d.src || '')) { box.replaceChildren(); box.hidden = true; return; }
+          let f = box.querySelector('iframe');
+          if (!f || f.getAttribute('src') !== d.src) {
+            // the iframe is built here from the address and height only
+            f = document.createElement('iframe');
+            f.src = d.src;
+            f.title = 'Stepney Shahjalal Mosque live audio';
+            f.setAttribute('frameborder', '0');
+            f.setAttribute('scrolling', 'no');
+            f.setAttribute('width', '100%');
+            box.replaceChildren(f);
+          }
+          f.style.height = /^\d{2,4}(px|%)$/.test(d.height || '') ? d.height : '200px';
+          box.hidden = false;
+        })
+        .catch(() => {}); // keep whatever is showing
+    }
+
     $('lvCheck').addEventListener('click', () => check(true));
     v.on(document, 'visibilitychange', () => { if (!document.hidden) check(false); else clearTimeout(timer); });
-    v.on(window, 'online', () => check(false));
+    v.on(window, 'online', () => { check(false); audio(); });
     v.on(window, 'offline', () => { if (!current) show('offline'); });
     v.cleanup(() => clearTimeout(timer));
 
     show('loading');
     check(false);
+    audio();
   });
 })();

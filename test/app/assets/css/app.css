@@ -542,6 +542,7 @@ html[data-theme="dark"] .t-col.is-picked i{background:var(--accent)}
 /* Mixlr live audio player, under the video */
 .lv-radio{margin-top:16px;padding:12px 14px}
 .lv-radio iframe{display:block;border:0}
+.lv-radio[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.lv-badge i{animation:none}}
 /* a smaller message on narrow phones, so it fits in the 16:9 area */
 @media (max-width:359px){.lv-msg p{display:none}}

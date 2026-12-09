@@ -1220,7 +1220,16 @@ a.mq-item:hover,a.mq-item:focus-visible{color:var(--o-400)}
 .cd-done{font-weight:600}
 .cd-btn{display:inline-flex;align-items:center;padding:6px 14px;border-radius:99px;background:var(--o-500);color:var(--b-950);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
 .cd-btn:hover,.cd-btn:focus-visible{background:var(--o-400);color:var(--b-950)}
-@media (max-width:575px){.cd{font-size:13px}.cd-in{gap:6px 10px}.cd-u{min-width:40px;padding:4px 6px}.cd-u b{font-size:15px}.cd-u small{font-size:10px}}
+/* phones: the title on its own line above the numbers, and bigger numbers */
+@media (max-width:575px){
+  .cd{font-size:14px}
+  .cd-in{gap:8px;padding-block:10px}
+  .cd-title{flex-basis:100%}
+  .cd-clock{gap:6px}
+  .cd-u{flex-direction:column;align-items:center;gap:3px;min-width:58px;padding:6px 6px 5px}
+  .cd-u b{font-size:24px}
+  .cd-u small{font-size:10px}
+}
 .cd .ar-run{font-size:1.3em}
 
 .nt-img{position:relative;flex:none;background:var(--stone);border-radius:var(--r) var(--r) 0 0;overflow:hidden}

@@ -1,5 +1,6 @@
 /* Stepney Shah Jalal Mosque: notices from the admin panel (Notices).
    - a scrolling text bar (marquee) across the very top of the page
+   - a countdown bar under it, counting down to a date and time
    - a popup message, shown once per visitor, once per visit or on every page (as set in the admin panel)
    Nothing is shown if the settings can't be loaded. */
 (function () {
@@ -90,6 +91,56 @@
     });
   }
 
+  /* ---- Countdown ---- */
+  // a bar under the scrolling bar counting down to p.target; when the time comes it shows done_text (or goes)
+  function countdown(c) {
+    if (!c || !c.enabled) return;
+    if (c.pages === 'home' && !isHome) return;
+    const target = Date.parse(c.target);
+    if (!isFinite(target)) return;
+    const btn = c.button && c.button.text && safeLink(c.button.link) ? c.button : null;
+    const unit = (k, label) => `<span class="cd-u" data-cd="${k}"><b>0</b><small>${label}</small></span>`;
+    const bar = document.createElement('div');
+    bar.className = 'cd';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Countdown');
+    bar.innerHTML = `<div class="container site-container cd-in">
+      ${c.title ? `<span class="cd-title">${arWrap(esc(c.title))}</span>` : ''}
+      <span class="cd-clock" role="timer" aria-live="off">${unit('d', 'days')}${unit('h', 'hrs')}${unit('m', 'min')}${unit('s', 'sec')}</span>
+      ${btn ? `<a class="cd-btn" href="${esc(href(btn.link.trim()))}"${external(btn.link) ? ' target="_blank" rel="noopener"' : ''}>${esc(btn.text)}</a>` : ''}
+    </div>`;
+    // under the scrolling bar if there is one, else at the very top
+    const mq = document.querySelector('.mq');
+    const first = document.querySelector('.utility') || document.getElementById('siteHeader');
+    if (mq) mq.after(bar); else if (first) first.parentNode.insertBefore(bar, first); else document.body.prepend(bar);
+
+    const part = (k) => bar.querySelector(`[data-cd="${k}"]`);
+    const set = (k, n, one, many) => { const u = part(k); u.querySelector('b').textContent = String(n).padStart(k === 'd' ? 1 : 2, '0'); u.querySelector('small').textContent = n === 1 ? one : many; };
+    let timer = 0;
+    function done() {
+      clearInterval(timer);
+      const text = String(c.done_text || '').trim();
+      if (!text) { bar.remove(); return; }
+      const clock = bar.querySelector('.cd-clock'), title = bar.querySelector('.cd-title');
+      if (title) title.remove();
+      const msg = document.createElement('span');
+      msg.className = 'cd-done';
+      msg.innerHTML = arWrap(esc(text));
+      clock.replaceWith(msg);
+    }
+    function tick() {
+      const left = Math.floor((target - Date.now()) / 1000);
+      if (left <= 0) { done(); return; }
+      const d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
+      part('d').hidden = d === 0;
+      set('d', d, 'day', 'days'); set('h', h, 'hr', 'hrs'); set('m', m, 'min', 'min'); set('s', s, 'sec', 'sec');
+      // a summary for screen readers (the ticking numbers themselves aren't announced)
+      bar.querySelector('.cd-clock').setAttribute('aria-label', `${d ? d + (d === 1 ? ' day, ' : ' days, ') : ''}${h} hours, ${m} minutes`);
+    }
+    tick();
+    if (bar.isConnected && bar.querySelector('.cd-clock')) timer = setInterval(tick, 1000);
+  }
+
   /* ---- Popup ---- */
   function popup(p) {
     if (!p || !p.enabled || !window.bootstrap) return;
@@ -137,6 +188,7 @@
     .then((d) => {
       if (!d || !d.success) return;
       marquee(d.marquee);
+      countdown(d.countdown);
       popup(d.popup);
     })
     .catch(() => {}); // no notices

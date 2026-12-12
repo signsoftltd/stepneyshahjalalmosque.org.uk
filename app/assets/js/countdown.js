@@ -9,8 +9,9 @@
   // the card's styles live here rather than in app.css, so the card is styled even where a phone still has an
   // older app.css saved (the colours fall back to the app's own if its variables are missing)
   const CSS = `
-.cd-card{display:grid;justify-items:center;gap:8px;padding:11px 12px;border-radius:22px;background:var(--b-900,#032B19);color:#fff;box-shadow:var(--shadow,0 10px 30px -14px rgba(0,0,0,.35));text-align:center}
+.cd-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;padding:11px 12px;border-radius:22px;background:var(--b-900,#032B19);color:#fff;box-shadow:var(--shadow,0 10px 30px -14px rgba(0,0,0,.35));text-align:center}
 .cd-card[hidden]{display:none}
+.cd-card .cd-title,.cd-card .cd-done{flex-basis:100%}
 .cd-card .cd-title{margin:0;font:400 16px/1.25 var(--serif,Georgia,serif);color:#fff;text-wrap:balance}
 .cd-card .cd-clock{display:flex;justify-content:center;gap:6px}
 .cd-card .cd-u{display:grid;justify-items:center;gap:2px;min-width:46px;padding:5px 5px 4px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(168,213,106,.25)}
@@ -18,7 +19,9 @@
 .cd-card .cd-u b{font:700 18px/1 var(--sans,system-ui,sans-serif);font-variant-numeric:tabular-nums;color:var(--o-400,#A8D56A)}
 .cd-card .cd-u small{font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7)}
 .cd-card .cd-done{margin:0;font-size:13.5px;font-weight:600;line-height:1.4}
-.cd-card .cd-btn{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:6px 14px;border-radius:99px;background:var(--o-500,#8CC63E);color:var(--b-950,#021F12);font-weight:700;font-size:12.5px;text-decoration:none}`;
+.cd-card .cd-btn{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:6px 14px;border-radius:99px;background:var(--o-500,#8CC63E);color:var(--b-950,#021F12);font-weight:700;font-size:12.5px;text-decoration:none}
+/* narrow phones: slimmer boxes so the button still fits beside the numbers */
+@media (max-width:374px){.cd-card{gap:8px}.cd-card .cd-clock{gap:4px}.cd-card .cd-u{min-width:40px;padding-inline:3px}.cd-card .cd-u b{font-size:16px}.cd-card .cd-btn{padding-inline:11px}}`;
   if (!document.getElementById('cdStyle')) {
     const st = document.createElement('style');
     st.id = 'cdStyle';

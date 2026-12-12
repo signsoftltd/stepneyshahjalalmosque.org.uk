@@ -72,11 +72,11 @@ require __DIR__ . '/includes/header.php';
     </div>
   </section>
 
-  <!-- ============ Leadership ============ -->
-  <section class="section wrap" aria-labelledby="leaders-title">
+  <!-- ============ The whole board under one title: the leadership, then the other officers and the trustees ============ -->
+  <section class="section wrap" aria-labelledby="trustees-title">
     <div class="container site-container">
       <div class="sec-head">
-        <div class="intro"><span class="kicker">Board of Directors</span><h2 id="leaders-title">Our <em>leadership</em></h2></div>
+        <div class="intro"><span class="kicker">Board of Trustees</span><h2 id="trustees-title">Our <em>trustees</em></h2></div>
       </div>
       <ul class="tr-leaders" data-tr-list="leaders">
 <?php foreach ($leaders as $i => $t): ?>
@@ -88,25 +88,12 @@ require __DIR__ . '/includes/header.php';
 <?php endforeach; ?>
       </ul>
 
-      <div data-tr-group="officers"<?= $other_officers ? '' : ' hidden' ?>>
-        <h3 class="tr-subhead">Officers</h3>
-        <ul class="tr-grid" data-tr-list="officers">
+      <!-- the other officers (blue) and the trustees, in one list -->
+      <ul class="tr-grid tr-members" data-tr-list="members"<?= $other_officers || $trustees ? '' : ' hidden' ?>>
 <?php foreach ($other_officers as $t): ?>
-          <?= trustee_card($t, 'ind') ?>
+        <?= trustee_card($t, 'ind') ?>
 
 <?php endforeach; ?>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ Trustees ============ -->
-  <section class="section wrap band" aria-labelledby="trustees-title">
-    <div class="container site-container">
-      <div class="sec-head">
-        <div class="intro"><span class="kicker">Trustees</span><h2 id="trustees-title">Our <em>trustees</em></h2></div>
-      </div>
-      <ul class="tr-grid" data-tr-list="trustees">
 <?php foreach ($trustees as $t): ?>
         <?= trustee_card($t) ?>
 
@@ -116,7 +103,7 @@ require __DIR__ . '/includes/header.php';
   </section>
 
   <!-- ============ How the board works (from the previous website's About Us page) ============ -->
-  <section class="section wrap" aria-labelledby="gov-title">
+  <section class="section wrap band" aria-labelledby="gov-title">
     <div class="container site-container">
       <div class="sec-head">
         <div class="intro"><span class="kicker">Governance</span><h2 id="gov-title">How the <em>board works</em></h2></div>

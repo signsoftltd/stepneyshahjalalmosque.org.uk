@@ -17,7 +17,7 @@
 <div class="app">
   <!-- this screen's own content: moving between screens swaps only this (nav.js, with HTMX); the tabs and side menu stay -->
   <div id="view">
-  <div class="view" data-page="home" data-scripts="home.js makrooh.js sky.js update.js popup.js pull.js">
+  <div class="view" data-page="home" data-scripts="home.js countdown.js makrooh.js sky.js update.js popup.js pull.js">
     <!-- Header: menu, name, share; today's dates -->
     <header class="top">
       <div class="pattern" aria-hidden="true"></div>
@@ -69,6 +69,9 @@
         </ol>
         <button class="link-btn" type="button" id="dayToday" hidden>Back to today</button>
       </section>
+
+      <!-- Countdown notice from the admin panel (Notices), as on the website (countdown.js; hidden until loaded, or when off) -->
+      <section class="cd-card" id="cdCard" aria-label="Countdown" hidden></section>
 
       <!-- Makrooh times today (makrooh.js; hidden until loaded). The whole card opens the popup. -->
       <div class="mk-card" id="mkCard" role="button" tabindex="0" hidden aria-labelledby="mkTitle">

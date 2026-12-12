@@ -1545,6 +1545,7 @@ html:not(.pl-ready):not(.pl-leaving) body::after{animation:pl-spin .9s linear in
 
 /* Officers and trustees: compact cards */
 .tr-grid{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.tr-leaders:not([hidden])+.tr-members{margin-top:28px}
 .tr-card{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:18px;background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
 .tr-card:hover{transform:translateY(-2px);border-color:var(--b-100);box-shadow:var(--shadow)}
 .tr-avatar{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--grn-50);color:var(--grn-700);border:1px solid var(--grn-100);font:400 22px/1 var(--serif)}

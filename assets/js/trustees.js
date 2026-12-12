@@ -27,23 +27,18 @@
     const officers = Array.isArray(d.officers) ? d.officers : [];
     const trustees = Array.isArray(d.trustees) ? d.trustees : [];
 
+    // everyone under the one title "Our trustees": the leadership cards, then the other officers and the trustees in one list
     fill('leaders', leaders, leader);
-    fill('officers', officers, card('ind'));
-    fill('trustees', trustees, card(''));
-
-    const officersBox = one('[data-tr-group="officers"]');
-    if (officersBox) officersBox.hidden = !officers.length;
-    // the "Officers" divider only makes sense under the leadership cards
-    const subhead = officersBox && officersBox.querySelector('.tr-subhead');
-    if (subhead) subhead.hidden = !leaders.length;
-
-    // hide a section when nobody is in it
-    const leadersSection = one('[data-tr-list="leaders"]');
-    if (leadersSection) leadersSection.closest('section').hidden = !leaders.length && !officers.length;
-    const trusteesSection = one('[data-tr-list="trustees"]');
-    if (trusteesSection) trusteesSection.closest('section').hidden = !trustees.length;
+    const members = one('[data-tr-list="members"]');
+    if (members) {
+      members.innerHTML = officers.map(card('ind')).join('') + trustees.map(card('')).join('');
+      members.hidden = !officers.length && !trustees.length;
+    }
 
     const total = leaders.length + officers.length + trustees.length;
+    // hide the section when nobody is on the board
+    const list = one('[data-tr-list="leaders"]');
+    if (list) list.closest('section').hidden = !total;
     const count = one('[data-tr="count"]');
     if (count) { count.textContent = `${total} board member${total === 1 ? '' : 's'}`; count.hidden = !total; }
   }

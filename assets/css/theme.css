@@ -566,6 +566,12 @@ html[data-theme="dark"] .c-form .captcha-frame{filter:sepia(.4) hue-rotate(185de
 .socials a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;color:#fff;transition:background-color .25s,border-color .25s,color .25s}
 .socials a:hover{background:var(--o-500);border-color:var(--o-500);color:var(--b-950)}
 .socials svg{width:18px;height:18px}
+.socials{flex-wrap:wrap}
+/* app store buttons next to the social icons */
+.socials a.store{width:auto;border-radius:10px;padding:0 14px 0 11px;display:flex;align-items:center;gap:8px;font:600 14px/1.05 var(--sans);text-decoration:none}
+.socials a.store svg{width:20px;height:20px;flex:none}
+.socials a.store span{display:grid;text-align:left}
+.socials a.store small{font-size:9.5px;font-weight:500;letter-spacing:.02em;opacity:.8}
 .f-cols h3{font:600 11.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--o-400);margin-bottom:4px}
 .f-cols a,.f-cols span{font-size:15px;color:#DCEDE2;transition:color .2s}
 .f-cols a:hover{color:var(--o-400)}

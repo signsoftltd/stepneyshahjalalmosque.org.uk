@@ -6,6 +6,26 @@
    The button's link is a website page or address, opened in the phone's browser. */
 (function () {
   'use strict';
+  // the card's styles live here rather than in app.css, so the card is styled even where a phone still has an
+  // older app.css saved (the colours fall back to the app's own if its variables are missing)
+  const CSS = `
+.cd-card{display:grid;justify-items:center;gap:10px;padding:14px 12px;border-radius:22px;background:var(--b-900,#032B19);color:#fff;box-shadow:var(--shadow,0 10px 30px -14px rgba(0,0,0,.35));text-align:center}
+.cd-card[hidden]{display:none}
+.cd-card .cd-title{margin:0;font:400 20px/1.2 var(--serif,Georgia,serif);color:#fff;text-wrap:balance}
+.cd-card .cd-clock{display:flex;justify-content:center;gap:8px}
+.cd-card .cd-u{display:grid;justify-items:center;gap:3px;min-width:58px;padding:7px 6px 6px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(168,213,106,.25)}
+.cd-card .cd-u[hidden]{display:none}
+.cd-card .cd-u b{font:700 26px/1 var(--sans,system-ui,sans-serif);font-variant-numeric:tabular-nums;color:var(--o-400,#A8D56A)}
+.cd-card .cd-u small{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.cd-card .cd-done{margin:0;font-size:15px;font-weight:600;line-height:1.4}
+.cd-card .cd-btn{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:9px 18px;border-radius:99px;background:var(--o-500,#8CC63E);color:var(--b-950,#021F12);font-weight:700;font-size:14px;text-decoration:none}
+@media (max-width:359px){.cd-card .cd-u{min-width:50px}.cd-card .cd-u b{font-size:22px}}`;
+  if (!document.getElementById('cdStyle')) {
+    const st = document.createElement('style');
+    st.id = 'cdStyle';
+    st.textContent = CSS;
+    document.head.appendChild(st);
+  }
   // runs each time this screen is shown; v ends its timers and listeners when it goes (nav.js)
   HIUK.view(function (v) {
     const CFG = window.HIUK_CONFIG || {};

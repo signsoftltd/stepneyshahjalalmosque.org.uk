@@ -800,18 +800,8 @@ html[data-theme="dark"] .s-ico{background:rgba(140,198,62,.12)}
 .up-actions{display:grid;gap:8px;margin-top:18px}
 .up-actions .btn-main,.up-actions .btn-line{width:100%;justify-content:center;margin:0}
 
-/* ---------- Countdown notice (countdown.js): home card above the Makrooh times, as on the website ---------- */
-.cd-card{display:grid;justify-items:center;gap:10px;padding:14px 12px;border-radius:22px;background:var(--b-900);color:#fff;box-shadow:var(--shadow);text-align:center}
+/* Countdown notice card (home): its styles are in countdown.js, so it is styled even where an older app.css is still in use */
 .cd-card[hidden]{display:none}
-.cd-title{margin:0;font:400 20px/1.15 var(--serif);color:#fff}
-.cd-clock{display:flex;justify-content:center;gap:8px}
-.cd-u{display:grid;justify-items:center;gap:3px;min-width:58px;padding:7px 6px 6px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(168,213,106,.25)}
-.cd-u[hidden]{display:none}
-.cd-u b{font:700 26px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--o-400)}
-.cd-u small{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7)}
-.cd-done{margin:0;font-size:15px;font-weight:600;line-height:1.4}
-.cd-card .cd-btn{margin:0;padding:9px 18px;background:var(--o-500);color:var(--b-950);text-decoration:none}
-@media (max-width:359px){.cd-u{min-width:50px}.cd-u b{font-size:22px}}
 
 /* ---------- Makrooh times (makrooh.js): the home card and the popup ---------- */
 .mk-card{display:grid;gap:6px;padding:10px 12px;border-radius:22px;background:var(--card);box-shadow:var(--shadow);cursor:pointer;text-align:left}

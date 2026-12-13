@@ -186,16 +186,20 @@
     const restart = (el, cls) => { el.classList.remove(cls); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add(cls))); };
     let settleTimer = 0;
 
+    // Text size (Settings) zooms the app: newer webviews then measure in zoomed pixels, older ones don't.
+    // How much bigger an element measures than its own CSS size; measurements are divided by it.
+    const scaleOf = (el, rect) => (el.offsetWidth && rect.width / el.offsetWidth) || 1;
+
     function placePill(animate) {
       const tab = bar.querySelector('.tab[aria-current="page"]');
       const ico = tab && !tab.classList.contains('tab-donate') ? tab.querySelector('.tab-ico') : null;
       bar.classList.toggle('pill-off', !ico);
       if (!ico) return; // stays where it was, faded, so it slides from there next time
-      const b = bar.getBoundingClientRect(), r = ico.getBoundingClientRect();
+      const b = bar.getBoundingClientRect(), r = ico.getBoundingClientRect(), z = scaleOf(bar, b);
       if (!animate || !placed) pill.classList.add('no-move');
       // relative to the bar's padding box (where the pill is positioned), centred on the icon
-      pill.style.setProperty('--px', (r.left - b.left - bar.clientLeft + r.width / 2 - pill.offsetWidth / 2) + 'px');
-      pill.style.setProperty('--py', (r.top - b.top - bar.clientTop + r.height / 2 - pill.offsetHeight / 2) + 'px');
+      pill.style.setProperty('--px', ((r.left - b.left + r.width / 2) / z - bar.clientLeft - pill.offsetWidth / 2) + 'px');
+      pill.style.setProperty('--py', ((r.top - b.top + r.height / 2) / z - bar.clientTop - pill.offsetHeight / 2) + 'px');
       if (!animate || !placed) { void pill.offsetWidth; pill.classList.remove('no-move'); }
       placed = true;
     }
@@ -204,12 +208,13 @@
       if (reduced()) return;
       const host = tab.querySelector('.tab-donate-btn') || tab;
       const r = host.getBoundingClientRect();
-      const size = Math.max(r.width, r.height) * 1.6;
+      const z = scaleOf(host, r);
+      const size = Math.max(r.width, r.height) / z * 1.6;
       const dot = document.createElement('span');
       dot.className = 'tab-ripple';
       dot.style.width = dot.style.height = size + 'px';
-      dot.style.left = (e.clientX - r.left - size / 2) + 'px';
-      dot.style.top = (e.clientY - r.top - size / 2) + 'px';
+      dot.style.left = ((e.clientX - r.left) / z - size / 2) + 'px';
+      dot.style.top = ((e.clientY - r.top) / z - size / 2) + 'px';
       host.appendChild(dot);
       dot.addEventListener('animationend', () => dot.remove());
     }
@@ -237,6 +242,8 @@
         bar.addEventListener('animationend', (e) => { e.target.classList.remove('is-popping', 'is-bouncing'); });
         window.addEventListener('resize', () => placePill(false));
       },
+      // the text size was changed: the tabs moved, so the pill goes back behind the icon
+      replace() { if (bar) placePill(false); },
       // each time a screen is shown (after the tabs' aria-current is set)
       update(page) {
         if (!bar) return;
@@ -509,6 +516,7 @@
     if (size === 'normal') root.removeAttribute('data-text'); else root.setAttribute('data-text', size);
     // website pages in a frame: only the website is scaled (app.css .frame-zoom)
     root.classList.toggle('frame-zoom', !!(document.body && document.body.classList.contains('page-frame')));
+    if (pick) tabFx.replace();
     return size;
   };
   HIUK.textSize();

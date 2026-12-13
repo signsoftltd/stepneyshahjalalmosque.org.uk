@@ -112,7 +112,8 @@
       const j = HIUK.times.jumuah(now);
       if (!j) { $('jumDate').textContent = ''; $('jumTimes').innerHTML = ''; return; }
       $('jumDate').textContent = sameDay(j.date, now) ? 'Today' : dateText(j.date, { weekday: 'long', day: 'numeric', month: 'long' });
-      const rows = [['Begins', j.begins]].concat(j.times.map((t, i) => [(i ? '2nd' : '1st') + " Jama'ah", t]));
+      // no second Jama'ah in the timetable: just "Jama'ah"
+      const rows = [['Begins', j.begins]].concat(j.times.map((t, i, all) => [(all.length > 1 ? (i ? '2nd ' : '1st ') : '') + "Jama'ah", t]));
       $('jumTimes').innerHTML = rows.map(([label, t]) => `<div><dt>${label}</dt><dd class="tnum">${fmt12(t)}</dd></div>`).join('');
     }
 

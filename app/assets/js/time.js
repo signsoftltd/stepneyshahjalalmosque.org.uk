@@ -55,7 +55,7 @@
             <tbody>${rows || '<tr><td colspan="7" class="tt-none">No times for this month.</td></tr>'}</tbody>
           </table>`;
       }
-      const note = '<p class="year-note">Times are begins, with the Jama\'ah below. On Fridays Dhuhr shows the two Jumu\'ah Jama\'ahs. Hijri dates may be adjusted after the moon is sighted.</p>';
+      const note = '<p class="year-note">Times are begins, with the Jama\'ah below. On Fridays Dhuhr shows Jumu\'ah. Hijri dates may be adjusted after the moon is sighted.</p>';
       const shell = (m, inner) => `<section class="month" id="m-${m}" aria-labelledby="mt-${m}">${inner || ''}</section>`;
       const ids = Array.from({ length: 12 }, (_, i) => i);
 

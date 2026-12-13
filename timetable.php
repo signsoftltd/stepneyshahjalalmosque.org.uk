@@ -38,7 +38,7 @@ require __DIR__ . '/includes/header.php';
           <button class="btn site-btn btn-ind site-btn-sm" type="button" id="ttPrint"><svg class="ico" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>Print</button>
         </div>
       </div>
-      <p class="tt-key"><span><b>5:20 am</b> Begins</span><span><small>5:45 am</small> Jama'ah</span><span><i class="tt-key-fri"></i> Friday: Dhuhr is Jumu'ah (two Jama'ahs)</span><span><i class="tt-key-today"></i> Today</span></p>
+      <p class="tt-key"><span><b>5:20 am</b> Begins</span><span><small>5:45 am</small> Jama'ah</span><span><i class="tt-key-fri"></i> Friday: Dhuhr is Jumu'ah</span><span><i class="tt-key-today"></i> Today</span></p>
       <div class="tt-wrap">
         <table class="table tt-table">
           <caption class="visually-hidden">Prayer times for the month: the begins time of each prayer, with the Jama'ah time below it</caption>

@@ -194,7 +194,8 @@ html[data-theme="dark"] .next-count{color:#7BD3A0}
 .jum-card h2{margin:0;font:400 21px/1.1 var(--serif)}
 .jum-ar{margin-left:6px;font:500 16px var(--kufi);color:var(--gold)}
 .jum-card p{margin:1px 0 0;font-size:13px;color:#CFE6D8}
-.jum-times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+/* equal boxes: three, or two when there is no second Jama'ah */
+.jum-times{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:0}
 .jum-times div{padding:6px 6px;border-radius:14px;background:rgba(255,255,255,.08);text-align:center}
 .jum-times dt{font:600 10px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#CFE6D8}
 .jum-times dd{margin:1px 0 0;font-weight:700;font-size:15.5px}

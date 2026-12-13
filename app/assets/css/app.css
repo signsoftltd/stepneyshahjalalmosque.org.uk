@@ -542,6 +542,11 @@ html[data-theme="dark"] .t-col.is-picked i{background:var(--accent)}
 /* Mixlr live audio player, under the video */
 .lv-radio{margin-top:16px;padding:12px 14px}
 .lv-radio iframe{display:block;border:0}
+/* text size (Settings): iPhones enlarge what is inside a zoomed player but not its width, which cuts its right side
+   off. So the players undo the app's zoom (1 / --zoom) and stay their normal size, filling the card */
+html[data-text="small"] :is(.lv-radio iframe,.lv-frame){zoom:1.1111}
+html[data-text="large"] :is(.lv-radio iframe,.lv-frame){zoom:.8929}
+html[data-text="xlarge"] :is(.lv-radio iframe,.lv-frame){zoom:.8}
 .lv-radio[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.lv-badge i{animation:none}}
 /* a smaller message on narrow phones, so it fits in the 16:9 area */

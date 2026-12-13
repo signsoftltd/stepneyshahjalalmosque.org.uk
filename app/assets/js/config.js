@@ -13,7 +13,8 @@ window.HIUK_CONFIG = {
   // Live stream: { video_id } (a YouTube video, '' when there is none), played through the player page below
   // (YouTube only plays inside pages served over https, which the app's local files are not)
   liveVideoUrl: 'https://apps.signsoft.co.uk/api/clients/stepneyshahjalalmosque/live-video.php',
-  livePlayerUrl: 'https://apps.signsoft.co.uk/web-apps/youtube/iframe.php',  // Ramadhan timetable: { title, eid, saf (Sadaqah al-Fitr), times: [{ sl, date: "DD-MM-YY", day, sehri, iftar }] }
+  livePlayerUrl: 'https://apps.signsoft.co.uk/web-apps/youtube/iframe.php',
+  // Ramadhan timetable: { title, eid, saf (Sadaqah al-Fitr), times: [{ sl, date: "DD-MM-YY", day, sehri, iftar }] }
   ramadanUrl: 'https://apps.signsoft.co.uk/api/clients/stepneyshahjalalmosque/ramadan-timetable.php',
   // admin panel public API (events, notices, ...) for later pages
   apiUrl: 'https://manage.stepneyshahjalalmosque.org.uk/api/public',

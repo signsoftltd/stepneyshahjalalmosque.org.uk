@@ -72,18 +72,21 @@
     function audioPlayer(p, reload) {
       const box = $('lvAudio');
       if (!box) return;
+      const src = p.src;
       let f = box.querySelector('iframe');
-      if (!f || f.getAttribute('src') !== p.src) {
+      if (!f || f.getAttribute('src') !== src) {
         // the iframe is built here from the address and height only
         f = document.createElement('iframe');
-        f.src = p.src;
+        f.src = src;
         f.title = 'Stepney Shahjalal Mosque live audio';
         f.setAttribute('frameborder', '0');
         f.setAttribute('scrolling', 'no');
         f.setAttribute('width', '100%');
+        f.setAttribute('allow', 'autoplay; encrypted-media');
+        f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
         box.replaceChildren(f);
       } else if (reload) {
-        f.src = p.src; // back online after loading without a connection
+        f.src = src; // back online after loading without a connection
       }
       f.setAttribute('height', p.height);
     }

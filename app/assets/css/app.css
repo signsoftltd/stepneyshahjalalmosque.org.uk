@@ -856,7 +856,7 @@ html[data-theme="dark"] .mk-badge.is-calm{color:#7BD3A0}
 body.no-scroll{overflow:hidden}
 .drawer{position:fixed;inset:0;z-index:40}
 .drawer-back{position:absolute;inset:0;background:rgba(14,8,10,.5);opacity:0;transition:opacity .25s}
-.drawer-panel{position:absolute;top:0;bottom:0;left:0;width:min(84%,340px);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;background:var(--card);box-shadow:20px 0 50px -20px rgba(0,0,0,.45);transform:translateX(-102%);transition:transform .26s cubic-bezier(.2,.7,.2,1)}
+.drawer-panel{position:absolute;top:0;bottom:0;left:0;width:min(84%,340px);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:none;background:var(--card);box-shadow:20px 0 50px -20px rgba(0,0,0,.45);transform:translateX(-102%);transition:transform .26s cubic-bezier(.2,.7,.2,1)}
 .drawer.is-open .drawer-back{opacity:1}
 .drawer.is-open .drawer-panel{transform:none}
 .drawer-panel:focus{outline:none}
